@@ -1,5 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include <chrono>
+#include <cstdint>
 #include <stdexcept>
 
 #include "courier/OperationRecord.hpp"
@@ -62,4 +63,17 @@ TEST_CASE("OperationRecord without a time is stamped with the current time") {
 TEST_CASE("OperationRecord rejects empty details") {
     REQUIRE_THROWS_AS(OperationRecord(OperationType::Undo, TrackingId(1), " "),
                       ValidationException);
+}
+
+TEST_CASE("OperationRecord accepts only times from 1970 to the end of 9999") {
+    using std::chrono::seconds;
+    using std::chrono::sys_seconds;
+    const auto record = [](std::int64_t count) {
+        return OperationRecord(OperationType::Accept, TrackingId(1), "Accepted",
+                               sys_seconds{seconds{count}});
+    };
+    REQUIRE(record(0).getTime() == sys_seconds{seconds{0}});
+    REQUIRE(record(253'402'300'799).getTime() == sys_seconds{seconds{253'402'300'799}});
+    REQUIRE_THROWS_AS(record(-1), ValidationException);
+    REQUIRE_THROWS_AS(record(253'402'300'800), ValidationException);
 }

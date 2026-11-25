@@ -362,4 +362,10 @@ TEST_CASE("CsvStorage names the file and line of damaged data") {
         files.history = kHistoryHeader + "17e8,Accept,CR00000001,Standard shipment\n";
         REQUIRE(loadError(files) == "history.csv line 2: Invalid time \"17e8\"");
     }
+    SECTION("time out of range") {
+        files.history =
+            kHistoryHeader + "-9223372036854775808,Accept,CR00000001,Standard shipment\n";
+        REQUIRE(loadError(files) ==
+                "history.csv line 2: Invalid time: -9223372036854775808 seconds");
+    }
 }
