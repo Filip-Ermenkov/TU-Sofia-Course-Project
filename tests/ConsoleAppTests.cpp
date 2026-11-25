@@ -396,7 +396,8 @@ TEST_CASE("ConsoleApp rejects a bad or duplicate code") {
     const Result result =
         runSession(dir.path(), "15\nC 01\nPetar\n\n15\nC-01\nPetar\n\n15\nc-01\nIvan\n\n0\n");
     REQUIRE(contains(result.shown, "Rejected: Invalid code \"C 01\""));
-    REQUIRE(contains(result.shown, "Rejected: Code C-01 is already in use\n"));
+    REQUIRE(contains(result.shown, "[none]: Rejected: Code C-01 is already in use\n"));
+    REQUIRE_FALSE(contains(result.shown, "Registered: Rejected"));
     REQUIRE(CsvStorage(dir.path()).load()->assigneeCount() == 1);
 }
 

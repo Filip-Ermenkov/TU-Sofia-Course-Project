@@ -570,7 +570,9 @@ bool ConsoleApp::registerCourier() {
                        ? std::make_unique<Courier>(std::move(input->code), std::move(input->name))
                        : std::make_unique<Courier>(std::move(input->code), std::move(input->name),
                                                    std::move(input->contact));
-    out_ << "Registered: " << manager_->addAssignee(std::move(courier)) << '\n';
+    // Added first: if the code is taken, it throws before anything is printed.
+    const Assignee& added = manager_->addAssignee(std::move(courier));
+    out_ << "Registered: " << added << '\n';
     return true;
 }
 
@@ -583,7 +585,9 @@ bool ConsoleApp::registerOffice() {
                       ? std::make_unique<Office>(std::move(input->code), std::move(input->name))
                       : std::make_unique<Office>(std::move(input->code), std::move(input->name),
                                                  std::move(input->contact));
-    out_ << "Registered: " << manager_->addAssignee(std::move(office)) << '\n';
+    // Added first: if the code is taken, it throws before anything is printed.
+    const Assignee& added = manager_->addAssignee(std::move(office));
+    out_ << "Registered: " << added << '\n';
     return true;
 }
 
