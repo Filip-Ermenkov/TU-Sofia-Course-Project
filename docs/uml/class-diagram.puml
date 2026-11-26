@@ -295,10 +295,10 @@ package "Observer pattern" {
     }
     StatusObserver <|.. DispatchModule
     note bottom of DispatchModule
-      <b>Observer</b> (concrete observer): records and prints
-      an alert. LogisticsManager (the subject) notifies its
-      observers only for priority shipments, i.e. when
-      package.isPriority() is true (Express, Fragile).
+      <b>Observer</b> (concrete observer): hears about every
+      status change, but records and prints an alert only for
+      priority shipments, i.e. when package.isPriority() is
+      true (Express, Fragile).
     end note
 }
 
@@ -482,9 +482,9 @@ package "Manager" {
         + restoreRecord(record : OperationRecord)
     }
     note top of LogisticsManager
-      Not copyable or movable (observers and commands hold
-      references into it). <b>Observer</b> subject: changeStatus()
-      notifies the attached observers for priority shipments.
+      Not copyable or movable (it owns the PackageFactory,
+      which is neither). <b>Observer</b> subject: changeStatus()
+      notifies every attached observer after each change.
       Delivery queues: express first, then regular (FIFO).
       Every change is written to history_; undone ones form
       the history of cancelled operations.
